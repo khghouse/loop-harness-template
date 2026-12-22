@@ -1,0 +1,13 @@
+_min_copier_version: "9.19.1"
+_subdirectory: template
+_answers_file: .copier-answers.harness.yml
+# .claude/skills는 .agents/skills를 가리키는 링크입니다.
+_preserve_symlinks: true
+
+language:
+  type: str
+  help: 사용자에게 보이는 글과 저장소 문서의 언어
+  choices:
+    한국어: korean
+    English: english
+  default: korean

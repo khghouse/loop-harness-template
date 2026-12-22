@@ -1,0 +1,15 @@
+{% if language != 'korean' %}- 사용자에게 보이는 글과 새로 쓰는 저장소 문서는 영어로 씁니다. 하네스가 제공하는 문서는 한국어 그대로 둡니다.
+{% endif %}- 한국어로 쓰는 글은 모두 존댓말(합니다체)로 씁니다. 사용자에게 보이는 글(중간 진행 메시지, 질문, 최종 보고)과 저장소 문서(가이드, 명세, 로그, ADR, 스킬과 서브에이전트 지시문)가 모두 해당합니다. 한 줄짜리 진행 메시지도 같습니다. 표 칸과 목록 항목처럼 문장이 아닌 글은 명사로 끝내도 됩니다. 커밋 메시지는 아래 커밋 메시지 규칙을 따릅니다. 조사 자료(`research_notes/`, `reports/`)와 인용한 원문은 그대로 둡니다. 코드, 명령, 경로, 오류 메시지도 원문 그대로 둡니다.
+- 기획서로 프로젝트 스펙을 작성하거나 갱신할 때는 `harness/specs/project/README.md`를 따릅니다.
+- 프로젝트 스펙의 시나리오로 기능 명세를 작성하거나 갱신할 때는 `harness/specs/feature/README.md`를 따릅니다.
+- 역할(PM, 구현, QA)을 맡은 세션은 `harness/roles/README.md`와 자기 역할 가이드를 따릅니다.
+- 결정을 ADR로 기록할 때는 `harness/decisions/README.md`를 따릅니다.
+- PR 방식을 씁니다. 명세와 구현 커밋을 반영할 때는 `harness/integration/pr.md`를 따릅니다. 통합 방식의 공통 규칙은 `harness/integration/README.md`에 있습니다.
+- main은 PR로만 받습니다. main에 직접 커밋하거나 push하지 않습니다(harness ADR-0019, ADR-0020).
+- 하네스 파일(`harness/`, `.agents/`, `.claude/`, 이 파일, 루트 `CLAUDE.md`)은 하네스 템플릿 저장소에서 고치고, `copier update --answers-file .copier-answers.harness.yml`로 받아 PR로 올립니다(harness ADR-0030).
+- 검증 명령과 QA 실행 방법은 `docs/commands.md`에 있습니다. 명령을 실행하기 전에 읽습니다.
+- 기술 스택 문서(`docs/tech-stack.md`)를 작성하거나 갱신할 때는 `harness/tech-stack/README.md`를 따릅니다.
+- 저장소의 전체 구조와 불변 조건은 `docs/architecture.md`에 있습니다. 작성하거나 갱신할 때는 `harness/architecture/README.md`를 따릅니다.
+- 코드 컨벤션은 패키지마다 그 폴더의 `AGENTS.md`에 있습니다. 작성하거나 갱신할 때는 `harness/conventions/README.md`를 따릅니다.
+- 컨텍스트 관리: 모든 세션(역할 세션과 하네스 총괄 세션 포함)은 커밋한 직후 컨텍스트 사용량을 확인합니다. 60%를 넘었으면 인계 내용을 복사하기 쉽게 코드 블록 하나로 출력하고, 사용자에게 `/compact` 입력을 요청합니다. 인계 내용: 맡은 역할과 대상 폴더, 다음 할 일, 문서에 아직 없는 판단. `/compact` 명령 문구를 만들어 주지 않습니다. 긴 문구는 붙여 넣으면 명령으로 실행되지 않습니다. 사용량은 도구가 주는 기능으로 확인합니다(예: Claude 데스크톱 앱의 `mcp__ccd_session_mgmt__get_usage`. 도구 목록에 바로 없으면 도구 검색으로 불러옵니다). 그런 기능이 없을 때만 사용자에게 묻습니다.
+- 커밋 메시지: Conventional Commits 타입은 쓰되 scope는 붙이지 않습니다(`feat:`, `docs:`). 제목은 {{ '한국어' if language == 'korean' else '영어' }}로 씁니다. 본문 리스트는 한 단계로만 씁니다. 가운뎃점(·)을 쓰지 않습니다.
