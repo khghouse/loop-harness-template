@@ -26,5 +26,8 @@ copier update --answers-file .copier-answers.harness.yml
 
 - `template/`: 프로젝트에 들어가는 파일. `.jinja`로 끝나는 파일만 빈칸을 채웁니다.
 - `copier.yml`: 질문과 설정
+- `AGENTS.md`, `CLAUDE.md`, `.claude/`: 이 저장소에서 일하는 에이전트의 규칙. 프로젝트에는 들어가지 않습니다.
+- `progress.md`: 하네스 설계의 진행 기록과 남은 일
+- `reports/`, `research_notes/`: 하네스 설계를 위한 업계 조사 보고서와 원자료
 - 버전은 git 태그입니다. `copier copy`와 `copier update`는 가장 최근 태그를 씁니다. 태그를 달지 않은 변경은 프로젝트에 가지 않습니다.
 - 스택이나 프로젝트의 값(명령, 포트, 이름)은 `template/`에 쓰지 않습니다(`template/harness/decisions/0027-keep-stack-and-project-values-out-of-harness.md`).
