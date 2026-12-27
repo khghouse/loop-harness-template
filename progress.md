@@ -78,24 +78,12 @@
   - 킷 도구의 버전이 낡는 문제는 아직 정하지 않았습니다.
   - 두 저장소를 공개 저장소로 GitHub에 올렸습니다(2026-12-23, `loop-harness-template` `4a3c54a`, `go-nextjs-template` `d5ec80a`). 킷 CI가 통과했습니다(khghouse/go-nextjs-template run 51192120786, 두 템플릿을 함께 적용하고 `scripts/check.sh` 실행). GitHub 주소로 적용해도 두 템플릿이 만드는 파일은 겹치지 않았습니다. `language=english`는 응답 언어 설정, 문서 언어 규칙, 커밋 제목 규칙만 바꾸고 가이드는 한국어 그대로입니다.
   - 두 저장소에 `v1.0.0` 태그를 달았습니다(2026-12-23). GitHub 주소로 적용하면 답 파일에 `v1.0.0`이 남습니다.
-  - 남은 순서: 이 저장소를 템플릿 적용 상태로 바꾸기(아래 계획).
-- 이 저장소를 템플릿 적용 상태로 바꾸는 계획(2026-12-23). 저장소 밖 복사본에 두 템플릿을 적용해 확인한 결과로 썼습니다.
-  - 고칠 점: 하네스 템플릿 `v1.0.0`의 ADR-0030에 가칭(`stack-go-next-pg`)이 남아 있습니다. 이름을 고치기 전의 main(`26b1ad4`)에서 떼어 냈기 때문입니다. 그대로 적용하면 이 저장소의 확정 이름이 가칭으로 돌아갑니다.
-  - PR 1(`loop-harness-template`):
-    - 템플릿의 ADR-0030을 이 저장소의 것과 맞춥니다.
-    - 이 파일과 `research_notes/`, `reports/`를 `template/` 밖에 옮깁니다. `reports/`를 가리키는 하네스 문서 네 곳(`roles/README.md`, `roles/dev.md`, ADR-0002, ADR-0007)에는 하네스 템플릿 저장소의 것이라고 적습니다.
-    - 그 저장소에서 여는 세션의 규칙으로 루트 `AGENTS.md`와 `CLAUDE.md`, 한국어 응답 설정(`.claude/settings.json`)을 둡니다: 문체, PR 방식, 커밋 메시지, 컨텍스트 관리, 머지 뒤 태그, 확인 명령(ADR-0027 grep, 킷의 `scripts/test.sh`).
-    - 머지 뒤 `v1.0.1` 태그를 답니다.
-  - PR 2(이 저장소):
-    - 두 템플릿을 `v1.0.0`으로 적용한 뒤 하네스만 `copier update`로 `v1.0.1`을 받습니다. ADR-0030 "확인 방법" 4를 실제로 확인합니다.
-    - 하네스 파일은 템플릿의 것으로 바꿉니다. 루트 `AGENTS.md`의 "검증 명령"과 "QA 실행"은 `docs/commands.md`로 갑니다.
-    - 스택 파일은 이 저장소의 것을 그대로 두고, 새 파일(`docs/commands.md`, `.copier-answers.stack.yml`)만 받습니다. 킷과 다른 파일은 18개이고, 기능 개발로 바뀐 것, docs ADR 참조, `compose.yaml`의 `name`, 개발 서버의 포트 표기입니다.
-    - `compose.yaml`의 `name`은 `loop-harness`로 둡니다. 킷의 `community-board`로 바꾸면 빈 DB 볼륨이 새로 생기고, 기존 컨테이너와 5432 포트가 겹칠 수 있습니다.
-    - 옮긴 이 파일과 `research_notes/`, `reports/`를 지웁니다. PR 1이 머지된 뒤에만 합니다.
-    - 루트 `README.md`를 고칩니다: "지금까지" 표(2026-12-16에서 멈춤), 저장소 구조, 명령의 위치, "다른 프로젝트에 적용하기"(손으로 복사하던 절차를 `copier copy`로).
-    - 끝난 기능 문서(`quickstart.md`, `qa-cases.md`, 세팅 기록)의 "AGENTS.md 검증 명령" 표기는 기록이라 고치지 않습니다. 루트 `AGENTS.md`에 `docs/commands.md`를 가리키는 줄이 있습니다.
-  - 복사본에서 확인한 것: 위 방법으로 적용하면 코드와 설정 파일은 바뀌지 않습니다. 시험용 `v1.0.1`로 update하자 하네스 update는 하네스 파일만, 스택 update는 스택 파일만 바꿨고 충돌이 없었습니다. `compose.yaml`의 `name`도 유지됐습니다.
-  - 전환 뒤 하네스 총괄 세션은 `loop-harness-template`에서 엽니다. 이 저장소는 update를 받는 PR만 엽니다.
+- loop-harness를 템플릿 적용 상태로 바꿨습니다(2026-12-23). 계획의 원문은 `v1.0.1`의 이 파일에 있습니다.
+  - PR 1(khghouse/loop-harness-template#1): ADR-0030의 이름을 맞추고 개발 기록을 옮긴 뒤 `v1.0.1` 태그를 달았습니다.
+  - PR 2(khghouse/loop-harness#38, 머지 `4812360`, main CI run 51299477341 통과): 두 템플릿을 `v1.0.0`으로 적용한 뒤 하네스만 `v1.0.1`로 update했습니다. update는 하네스 파일만 바꿨고 충돌이 없었습니다(ADR-0030 "확인 방법" 4). 코드와 스택 설정은 바뀌지 않았습니다.
+  - `compose.yaml`의 `name`은 `loop-harness`로 둡니다. 킷의 `community-board`로 바꾸면 빈 DB 볼륨이 새로 생기고, 기존 컨테이너와 5432 포트가 겹칠 수 있습니다.
+  - 끝난 기능 문서와 세팅 기록의 "AGENTS.md 검증 명령", `harness/progress.md` 표기는 기록이라 고치지 않았습니다.
+  - 앞으로 하네스 총괄 세션은 이 저장소에서 엽니다. loop-harness는 update를 받는 PR만 엽니다.
 - 루트 `README.md` 갱신: 시작한 이유, 준비와 기능 사이클과 통합 검증 흐름(mermaid), 지금까지의 기능, 샘플 프로젝트 빌드와 실행 방법으로 다시 썼습니다(2026-12-16, 사용자 요청). 기능이 끝날 때마다 "지금까지" 표를 고칩니다.
 - "레퍼런스 우선" 원칙을 AGENTS.md에 넣을지 정합니다.
 - 역할별 모델 표 아티팩트(https://claude.ai/artifact/5tri4THdvTXYTgYC5XG1kb)를 지금 QA 구조(세션 하나가 케이스 작성과 검증)에 맞게 고칩니다.
