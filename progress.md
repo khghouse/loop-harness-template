@@ -8,7 +8,7 @@
 - "이 저장소", "루트 `AGENTS.md`", "루트 `README.md`", 커밋 해시, `docs/`, `frontend/`, `backend/`, `compose.yaml`, `scripts/` 경로는 loop-harness의 것입니다.
 - `harness/`, `roles/`, `specs/`, `integration/` 경로는 이제 `template/harness/` 아래에 있습니다.
 
-- 최종 갱신: 2026-12-23
+- 최종 갱신: 2026-12-29
 
 ## 현재 상태
 
@@ -23,7 +23,7 @@
 - 여섯 번째 기능 `post-search`(CB-US-10, P3 첫 기능)가 2026-12-21에 완료됐습니다(PR khghouse/loop-harness#32, 머지 `cc3cd69`, 검증 대상 `e59b219`). 명세 리뷰 2회, 코드 리뷰 1회(LOW 1건), 리뷰 뒤 코드 변경 리뷰 2회를 거쳤고, QA 1회차에서 QC-001~QC-021이 모두 통과했습니다. QA의 질문(긴 검색어 넘침)은 QA, PM, 사용자 순으로 올라가 후속 일이 됐습니다. PM이 머지 커밋의 main CI(run 50693274387)를 확인하고 QA에게 완료를 알렸습니다.
 - 일곱 번째 기능 `post-sort`(CB-US-11)가 2026-12-21에 완료됐습니다(PR khghouse/loop-harness#34, 머지 `b7d0f3c`, 검증 대상 `1020c85`). 명세에서 하루 안에 머지까지 갔고, 코드 리뷰 지적 0건, QA 1회차 전부 통과였습니다. 해석이 갈린 두 곳(F1, Q1)은 PM이 사용자에게 올렸습니다. 이것으로 스펙의 기능 11개가 모두 끝났습니다.
 - P3 통합 검증(묶음 `p3`, CB-US-10, CB-US-11)이 2026-12-22에 통과했습니다(PR khghouse/loop-harness#35, 머지 `0f8c67b`, 검증 대상 `b7d0f3c`, main CI run 50925161161 문서 전용으로 건너뜀). 교차 흐름 3건, P3 회귀 10건, P2 회귀 16건, P1 회귀 25건이 모두 통과했고 결함과 질문은 없었습니다. 하네스 규칙은 고칠 곳이 없었습니다. 이것으로 스택 킷 3)의 v1 태그와 이 저장소의 템플릿 적용 전환을 시작할 수 있습니다.
-- 하네스 ADR은 0030까지 있습니다.
+- 하네스 ADR은 0031까지 있습니다.
 - main은 PR로만 받습니다(ADR-0019). 적용 순서: 1) 하네스 PR 머지(khghouse/loop-harness#1, #2, 2026-12-14 완료), 2) 사용자가 main ruleset 켜기(보류), 3) CI 워크플로 PR(khghouse/loop-harness#3, 2026-12-14 완료), 4) 사용자가 `check`를 필수 상태 검사로 추가(ruleset과 함께 보류), 5) CB-US-5(PR #6, 2026-12-14 머지).
 - CB-US-5 명세 PR(khghouse/loop-harness#4)에서 CI가 실패했습니다. 계약 변경은 구현 없이 생성 코드와 컴파일이 맞지 않습니다. 그래서 명세와 구현을 기능 PR 하나에 담도록 바꿨습니다(ADR-0020). PR #4는 닫았습니다.
 - ruleset은 사용자가 미뤘습니다(2026-12-14). 켜기 전까지 GitHub가 main push를 막지 않으므로, 에이전트는 `AGENTS.md`의 "main은 PR로만 받습니다"를 지켜야 합니다.
@@ -57,9 +57,15 @@
 - PM은 정리할 때 머지 커밋의 기준 브랜치 CI가 끝날 때까지 확인하고, 실패하면 사용자에게 보고합니다(`integration/pr.md` "정리"). post-manage PR #23의 머지 커밋 `cb78ce7`에서 main CI(run 50031406681)가 E2E 하나(`post-manage.spec.ts:185`)로 실패했습니다. 확인할 역할이 없어 총괄 세션이 13분 뒤에 알아챘습니다. 같은 코드의 다음 main CI(`14f0296`, run 50033609955)는 통과해, 가끔 실패하는 테스트로 봅니다. 세팅 PR #27의 CI에서도 `6434512`에서 두 번 연달아 실패했습니다(`docs/specs/community-board/setup/progress.md`). 이 E2E는 PR khghouse/loop-harness#30으로 고쳤습니다. post-search PM은 머지 커밋 `cc3cd69`의 main CI(run 50693274387)를 끝까지 확인했습니다. 같은 확인을 세팅, 통합 검증 기록, 결함 수정의 정리에도 넣었습니다(`integration/pr.md`, 2026-12-21). post-manage 결함 수정 세션은 PR #30 머지 뒤 main CI가 돌고 있는 채로 정리를 마쳤기 때문입니다. 머지 커밋은 공유 체크아웃의 HEAD가 아닐 수 있어(worktree, 다른 PR 머지) `gh pr view <PR 번호> --json mergeCommit`으로 찾습니다.
 - 결함 수정 세션은 draft를 풀기 전에 원인 기능 `progress.md` 역할 표의 자기 행을 "종료"로 바꿉니다(`integration/pr.md` "결함 수정" 5단계). post-manage 결함 수정 세션의 행이 "진행"인 채로 PR #30이 머지돼, 문서만 고치는 PR khghouse/loop-harness#31을 따로 올렸습니다. 기능은 PM이, 세팅은 구현이, 통합 검증은 QA가 머지 전 완료 기록에서 바꾸고 있어 결함 수정만 빠져 있었습니다.
 - 이 저장소는 PR 방식을 씁니다(ADR-0020, `harness/integration/pr.md`). PM이 명세 단계에 기능 브랜치와 draft PR을 만들고 명세 확정 커밋을 기록하는지, 리뷰 범위가 `<명세 확정 커밋>..HEAD`인지, 기능 PR 머지 뒤 main CI가 통과하는지, 구현과 QA가 CI 통과를 확인하는지, PM이 완료 처리를 PR 안에서 하는지 봅니다.
+- 명세 리뷰와 코드 리뷰가 "역할별 권한"의 금지 칸과 테스트를 대조하는지 봅니다(ADR-0031, `specs/feature/REVIEW.md`, `roles/code-review.md`). 커뮤니티 게시판에서는 규칙이 없을 때도 빠진 테스트가 없었습니다. 권한 확인을 하나씩 지운 14건을 모두 기존 테스트가 잡았습니다(2026-12-29).
 
 ## 남은 작업
 
+- 보안 검증(2026-12-29 시작): 기계 검사로 막고, 권한은 테스트로 확인하고, AI 보안 리뷰는 보조로 씁니다. 보안 전담 역할은 두지 않습니다.
+  - 1단계 기계 검사: loop-harness에 넣었습니다(PR khghouse/loop-harness#42, docs ADR-0011). 써 보고 맞으면 `go-nextjs-template`으로 옮깁니다.
+  - 2단계 권한 테스트: ADR-0031.
+  - 3단계 AI 보안 리뷰: 인증, 권한, 외부 입력, 비밀값, 의존성, CI를 바꾼 PR에만 `/security-review`를 돌리는 안입니다. 세팅 PR은 코드 리뷰를 하지 않으므로 여기서 다룹니다. 결함을 일부러 넣어 효과를 본 뒤 정합니다.
+  - 4단계 에이전트 환경: 샌드박스와 새 npm 패키지의 설치 유예 기간. 밤샘 실행 전에 정합니다.
 - `member-auth` 회고: 리뷰 뒤 코드 변경의 리뷰와 QA 재검증 범위를 ADR-0017로 정했습니다. 다른 보완점이 있는지 더 봅니다.
 - CI main push 문서 전용 판정: 문서만 바꾼 PR의 머지로 생긴 main push도 검증 단계를 건너뛰기로 했습니다(ADR-0029, 2026-12-17). 세팅 작업은 PR khghouse/loop-harness#27로 머지됐습니다(2026-12-18, `20f6cd0`). 그 main push는 `.yml`을 바꿔 전체를 돌았고 통과했습니다(run 50178502242). ADR-0029 "확인 방법" 두 가지를 모두 확인했습니다. 문서 전용 PR khghouse/loop-harness#28의 머지 push(`650c19a`, run 50179734125)는 판정 로그 "push 전 커밋과 HEAD^1이 같아(20f6cd0…) HEAD^1과 비교합니다." 다음 "문서(.md)만 바뀌어 검증 단계를 건너뜁니다."였고, 검증 단계 skipped, `check` success, 10초였습니다. 코드 PR khghouse/loop-harness#32의 머지 push(`cc3cd69`, run 50693274387)는 "push 전 커밋과 HEAD^1이 같아(f597569…) HEAD^1과 비교합니다." 다음 "문서(.md)가 아닌 파일이 있어 전체를 실행합니다."였고, 검증 명령 success, 7분이었습니다.
 - CI 시간: 첫 CI(2026-12-14, khghouse/loop-harness#3 커밋 `79fc0d4`)는 `check` 4m2s, 그중 `scripts/check.sh` 3m8s. 보통은 151~194초이고, PR #8(문서만)은 Playwright 설치가 226초 걸려 384초였습니다. 문서만 바꾼 PR은 검증 단계를 건너뛰고 PR의 이전 실행은 취소하기로 했습니다(ADR-0024). 세팅 작업은 PR khghouse/loop-harness#10으로 머지됐습니다(2026-12-14, `285cc4a`). 검토 지적 두 가지(rename 감지로 코드 삭제가 가려짐, 판정 단계 실패 시 job 실패)를 반영해 `git diff --no-renames`를 쓰고 판정 단계는 실패하지 않게 썼습니다. ADR-0024 "확인 방법" 결과: 코드가 있는 PR은 전체 실행 success(run 49324239445, 49325868085, 49326699946, 판정 로그 "문서(.md)가 아닌 파일이 있어 전체를 실행합니다."). main push도 전체 실행 success(run 49327431333, `285cc4a`, 판정 로그 "pull_request가 아니라(push) 전체를 실행합니다."). 연속 push에서 앞선 run 49325067086(`68ceab6`)은 cancelled, 뒤 run 49325139994(`db378ff`)는 success였습니다. 두 push 간격이 몇 초면 앞 커밋의 run이 아예 만들어지지 않으므로, 앞 run이 in_progress일 때 push해야 cancelled를 볼 수 있습니다. 문서만 바꾼 PR은 PR khghouse/loop-harness#11 run 49328481175(`02cf2df`)에서 `check` success, 판정 외 검증 단계 모두 skipped, 판정 로그 "문서(.md)만 바뀌어 검증 단계를 건너뜁니다."였고 약 12초 걸렸습니다. ADR-0024 "확인 방법" 세 가지를 모두 확인했습니다.
@@ -89,7 +95,7 @@
 - 역할별 모델 표 아티팩트(https://claude.ai/artifact/5tri4THdvTXYTgYC5XG1kb)를 지금 QA 구조(세션 하나가 케이스 작성과 검증)에 맞게 고칩니다.
 - 명세 리뷰어의 effort를 medium과 high로 비교하고, 서브에이전트 `effort` 필드가 실제로 적용되는지 확인합니다.
 - Codex CLI를 다시 설치하고(Node 26 환경), Codex에서 같은 절차가 도는지 확인합니다.
-- 보류: hook과 Stop 게이트, 원격 저장소의 남은 클라우드 브랜치 정리.
+- 보류: hook과 Stop 게이트.
 
 ## 역할별 모델 설정
 
